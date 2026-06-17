@@ -15,6 +15,11 @@ DEFAULT_ISAAC_SIM_INSTALL_PATH = "/home/skywarrior/Apps/isaac-sim-standalone"
 
 def generate_launch_description():
     isaac_sim_launch_dir = get_package_share_directory("isaacsim")
+    clean_app_config = os.path.join(
+        isaac_sim_launch_dir,
+        "apps",
+        "dronex_warehouse_isaacsim_5_1.kit",
+    )
 
     # If standalone is provided, Isaac Sim runs that script (GUI scene arg is ignored).
     # Use this to start a Pegasus script that spawns an Iris multirotor, e.g.:
@@ -41,6 +46,11 @@ def generate_launch_description():
             description="Isaac Sim installation root folder containing isaac-sim.sh.",
         ),
         DeclareLaunchArgument(
+            "app_config",
+            default_value=clean_app_config,
+            description="Kit app config for Isaac Sim 5.1. Empty value uses NVIDIA's default full app.",
+        ),
+        DeclareLaunchArgument(
             "play_sim_on_start",
             default_value="true",
             description="Start simulation after scene/script loads.",
@@ -59,6 +69,7 @@ def generate_launch_description():
                 "standalone": LaunchConfiguration("standalone"),
                 "version": LaunchConfiguration("version"),
                 "install_path": LaunchConfiguration("install_path"),
+                "app_config": LaunchConfiguration("app_config"),
                 "play_sim_on_start": LaunchConfiguration("play_sim_on_start"),
                 "use_internal_libs": LaunchConfiguration("use_internal_libs"),
             }.items()

@@ -1,0 +1,186 @@
+[package]
+title = "Dronex Warehouse Isaac Sim"
+description = "Isaac Sim 5.1 app profile for Dronex warehouse simulation without deprecated omni.isaac compatibility extensions."
+version = "0.1.0"
+keywords = ["experience", "app", "usd", "isaacsim", "dronex"]
+
+[dependencies]
+# Modern Isaac Sim 5.1 modules needed for simulation, sensors, UI, and ROS 2.
+"isaacsim.app.about" = {}
+"isaacsim.app.setup" = { order = 1000 }
+"isaacsim.asset.browser" = {}
+"isaacsim.asset.importer.heightmap" = {}
+"isaacsim.asset.importer.mjcf" = {}
+"isaacsim.asset.importer.urdf" = {}
+"isaacsim.asset.validation" = {}
+"isaacsim.core.api" = {}
+"isaacsim.core.cloner" = {}
+"isaacsim.core.deprecation_manager" = { order = -100 }
+"isaacsim.core.experimental.materials" = {}
+"isaacsim.core.experimental.objects" = {}
+"isaacsim.core.experimental.prims" = {}
+"isaacsim.core.experimental.utils" = {}
+"isaacsim.core.nodes" = {}
+"isaacsim.core.prims" = {}
+"isaacsim.core.simulation_manager" = {}
+"isaacsim.core.throttling" = {}
+"isaacsim.core.utils" = {}
+"isaacsim.core.version" = {}
+"isaacsim.examples.browser" = {}
+"isaacsim.examples.extension" = {}
+"isaacsim.examples.interactive" = {}
+"isaacsim.gui.components" = {}
+"isaacsim.gui.content_browser" = {}
+"isaacsim.gui.menu" = {}
+"isaacsim.gui.property" = {}
+"isaacsim.gui.sensors.icon" = {}
+"isaacsim.replicator.behavior" = {}
+"isaacsim.replicator.domain_randomization" = {}
+"isaacsim.replicator.writers" = {}
+"isaacsim.robot.manipulators" = {}
+"isaacsim.robot.manipulators.examples" = {}
+"isaacsim.robot.manipulators.ui" = {}
+"isaacsim.robot.schema" = {}
+"isaacsim.robot.surface_gripper" = {}
+"isaacsim.robot.surface_gripper.ui" = {}
+"isaacsim.robot.wheeled_robots" = {}
+"isaacsim.robot.wheeled_robots.ui" = {}
+"isaacsim.robot_motion.lula" = {}
+"isaacsim.robot_motion.motion_generation" = {}
+"isaacsim.ros2.bridge" = {}
+"isaacsim.ros2.sim_control" = {}
+"isaacsim.sensors.camera" = {}
+"isaacsim.sensors.camera.ui" = {}
+"isaacsim.sensors.physics" = {}
+"isaacsim.sensors.physics.examples" = {}
+"isaacsim.sensors.physics.ui" = {}
+"isaacsim.sensors.physx" = {}
+"isaacsim.sensors.physx.examples" = {}
+"isaacsim.sensors.physx.ui" = {}
+"isaacsim.sensors.rtx" = {}
+"isaacsim.sensors.rtx.ui" = {}
+"isaacsim.simulation_app" = {}
+"isaacsim.storage.native" = {}
+"isaacsim.util.camera_inspector" = {}
+"isaacsim.util.debug_draw" = {}
+"isaacsim.util.merge_mesh" = {}
+"isaacsim.util.physics" = {}
+"omni.graph.bundle.action" = {}
+"omni.graph.window.action" = {}
+"omni.graph.window.generic" = {}
+"omni.kit.asset_converter" = {}
+"omni.kit.browser.asset" = {}
+"omni.kit.browser.material" = {}
+"omni.kit.commands" = { order = -100 }
+"omni.kit.context_menu" = {}
+"omni.kit.loop-isaac" = {}
+"omni.kit.mainwindow" = {}
+"omni.kit.manipulator.camera" = {}
+"omni.kit.manipulator.prim" = {}
+"omni.kit.manipulator.selection" = {}
+"omni.kit.material.library" = {}
+"omni.kit.menu.common" = { order = 1000 }
+"omni.kit.menu.create" = {}
+"omni.kit.menu.stage" = {}
+"omni.kit.menu.utils" = {}
+"omni.kit.property.bundle" = {}
+"omni.kit.renderer.core" = {}
+"omni.kit.scripting" = {}
+"omni.kit.selection" = {}
+"omni.kit.stage_templates" = {}
+"omni.kit.uiapp" = {}
+"omni.kit.viewport.bundle" = {}
+"omni.kit.viewport.window" = {}
+"omni.kit.window.console" = {}
+"omni.kit.window.content_browser" = {}
+"omni.kit.window.extensions" = {}
+"omni.kit.window.file" = {}
+"omni.kit.window.property" = {}
+"omni.kit.window.stage" = {}
+"omni.kit.window.status_bar" = {}
+"omni.kit.window.toolbar" = {}
+"omni.physics.physx" = {}
+"omni.physics.stageupdate" = {}
+"omni.physx.bundle" = {}
+"omni.replicator.core" = {}
+"omni.replicator.replicator_yaml" = {}
+"omni.rtx.settings.core" = {}
+"omni.syntheticdata" = {}
+"omni.timeline" = {}
+"omni.usd" = { order = -100 }
+"omni.usd.metrics.assembler.ui" = {}
+"semantics.schema.editor" = {}
+"semantics.schema.property" = {}
+
+[app.exts]
+folders = [
+    "/home/skywarrior/Apps/isaac-sim-standalone/apps",
+    "/home/skywarrior/Apps/isaac-sim-standalone/exts",
+    "/home/skywarrior/Apps/isaac-sim-standalone/extscache",
+    "/home/skywarrior/Apps/isaac-sim-standalone/extsUser",
+    "/home/skywarrior/Apps/isaac-sim-standalone/extsDeprecated",
+]
+
+[app.extensions]
+mkdirExtFolders = false
+registryEnabled = false
+
+[settings]
+exts."isaacsim.ros2.bridge".ros_distro = "system_default"
+exts."isaacsim.core.throttling".enable_async = true
+exts."isaacsim.core.throttling".enable_manualmode = true
+exts."omni.kit.menu.utils".logDeprecated = false
+foundation.verifyOsVersion.enabled = false
+isaac.startup.ros_bridge_extension = "isaacsim.ros2.bridge"
+renderer.asyncInit = true
+rtx-transient.dlssg.enabled = false
+
+[settings.app]
+name = "Dronex Warehouse Isaac Sim"
+version = "5.1.0"
+content.emptyStageOnStart = true
+enableDeveloperWarnings = false
+fastShutdown = true
+file.ignoreUnsavedOnExit = true
+gatherRenderResults = true
+player.useFixedTimeStepping = false
+runLoops.main.manualModeEnabled = true
+runLoops.main.rateLimitEnabled = false
+settings.fabricDefaultStageFrameHistoryCount = 3
+settings.persistent = true
+useFabricSceneDelegate = true
+vulkan = true
+window.title = "Dronex Warehouse Isaac Sim"
+
+[settings.app.exts.folders]
+'++' = [
+    "/home/skywarrior/Apps/isaac-sim-standalone/apps",
+    "/home/skywarrior/Apps/isaac-sim-standalone/exts",
+    "/home/skywarrior/Apps/isaac-sim-standalone/extscache",
+    "/home/skywarrior/Apps/isaac-sim-standalone/extsUser",
+    "/home/skywarrior/Apps/isaac-sim-standalone/extsDeprecated",
+]
+
+[settings.app.renderer]
+resolution.height = 720
+resolution.width = 1280
+skipWhileMinimized = false
+sleepMsOnFocus = 0
+sleepMsOutOfFocus = 0
+
+[settings.app.viewport]
+defaultCamPos.x = 5
+defaultCamPos.y = 5
+defaultCamPos.z = 5
+defaults.fillViewport = false
+grid.enabled = true
+outline.enabled = true
+show.camera = false
+show.lights = false
+
+[settings.exts."omni.kit.registry.nucleus"]
+registries = [
+    { name = "kit/default", url = "https://ovextensionsprod.blob.core.windows.net/exts/kit/prod/107/shared" },
+    { name = "kit/sdk", url = "https://ovextensionsprod.blob.core.windows.net/exts/kit/prod/sdk/${kit_version_short}/${kit_git_hash}" },
+    { name = "kit/community", url = "https://dw290v42wisod.cloudfront.net/exts/kit/community" },
+]

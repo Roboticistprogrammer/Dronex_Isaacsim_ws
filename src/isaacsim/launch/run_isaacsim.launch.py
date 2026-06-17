@@ -27,6 +27,8 @@ launch_args = [
     DeclareLaunchArgument('version', default_value='6.0.0', description='Specify the version of Isaac Sim to use. Isaac Sim will be run from default install root folder for the specified version. Leave empty to use latest version of Isaac Sim.'),
     
     DeclareLaunchArgument('install_path', default_value='', description='If Isaac Sim is insalled in a non-default location, provide a specific path to Isaac Sim installation root folder. (If defined, "version" parameter will be ignored)'),
+
+    DeclareLaunchArgument('app_config', default_value='', description='Optional Kit app config to run instead of Isaac Sim default full app. Use this to avoid deprecated compatibility extensions.'),
     
     DeclareLaunchArgument('use_internal_libs', default_value='true', description='Set to true if you wish to use internal ROS libraries shipped with Isaac Sim.'),
     
@@ -59,6 +61,7 @@ def launch_setup(context):
         parameters=[{
             'version': LaunchConfiguration('version'),
             'install_path': LaunchConfiguration('install_path'),
+            'app_config': LaunchConfiguration('app_config'),
             'use_internal_libs': LaunchConfiguration('use_internal_libs'),
             'dds_type': LaunchConfiguration('dds_type'),
             'gui': LaunchConfiguration('gui'),

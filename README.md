@@ -51,6 +51,12 @@ The launch defaults to Isaac Sim 5.1, uses `/home/skywarrior/Apps/isaac-sim-stan
 ros2 launch dronex_bringup warehouse_simulation.py install_path:=/path/to/isaac-sim-root
 ```
 
+By default the launch uses `isaacsim/apps/dronex_warehouse_isaacsim_5_1.kit`, a lighter Isaac Sim 5.1 app profile that avoids directly loading the deprecated `omni.isaac.*` compatibility UI/example extensions from NVIDIA's stock full app. To use the stock full Isaac Sim app instead, pass an empty app config:
+
+```bash
+ros2 launch dronex_bringup warehouse_simulation.py app_config:=
+```
+
 You can pass a Pegasus standalone script instead:
 
 ```bash

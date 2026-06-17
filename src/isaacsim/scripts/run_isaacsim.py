@@ -24,11 +24,13 @@ import signal
 import sys
 import atexit
 import psutil
+import shlex
 
 # Default values
 defaults = {
     "isaac_sim_version": "6.0.0",
     "isaac_sim_path": "",
+    "app_config": "",
     "use_internal_libs": True,
     "dds_type": "fastdds",
     "gui": "",
@@ -106,6 +108,7 @@ class IsaacSimLauncherNode(Node):
             parameters=[
                 ('version', defaults['isaac_sim_version']),
                 ('install_path', defaults['isaac_sim_path']),
+                ('app_config', defaults['app_config']),
                 ('use_internal_libs', defaults['use_internal_libs']),
                 ('dds_type', defaults['dds_type']),
                 ('gui', defaults['gui']),
@@ -124,6 +127,7 @@ class IsaacSimLauncherNode(Node):
         args = argparse.Namespace()
         args.version = self.get_parameter('version').get_parameter_value().string_value
         args.install_path = self.get_parameter('install_path').get_parameter_value().string_value
+        args.app_config = self.get_parameter('app_config').get_parameter_value().string_value
         args.use_internal_libs = self.get_parameter('use_internal_libs').get_parameter_value().bool_value
         args.dds_type = self.get_parameter('dds_type').get_parameter_value().string_value
         args.gui = self.get_parameter('gui').get_parameter_value().string_value
@@ -241,14 +245,27 @@ class IsaacSimLauncherNode(Node):
 
         if args.standalone != "":
             executable_path = os.path.join(filepath_root, "python.sh" if sys.platform != "win32" else "python.bat")
-            proc = subprocess.Popen(f"{executable_path} {args.standalone}", shell=True, start_new_session=True)
+            proc = subprocess.Popen(
+                f"{executable_path} {args.standalone}",
+                shell=True,
+                start_new_session=True,
+                cwd=filepath_root,
+            )
             subprocesses.append(proc.pid)
         else:
-            # Default command
-            executable_command = f'{os.path.join(filepath_root, "isaac-sim.sh" if sys.platform != "win32" else "isaac-sim.bat")} --/isaac/startup/ros_bridge_extension=isaacsim.ros2.bridge'
+            if args.app_config:
+                kit_executable = os.path.join(filepath_root, "kit", "kit.exe" if sys.platform == "win32" else "kit")
+                executable_command = f"{shlex.quote(kit_executable)} {shlex.quote(args.app_config)} --/isaac/startup/ros_bridge_extension=isaacsim.ros2.bridge"
+                launch_cwd = os.path.dirname(args.app_config)
+            else:
+                executable_command = f'{os.path.join(filepath_root, "isaac-sim.sh" if sys.platform != "win32" else "isaac-sim.bat")} --/isaac/startup/ros_bridge_extension=isaacsim.ros2.bridge'
+                launch_cwd = filepath_root
 
             if args.headless == "webrtc":
-                executable_command = f'{os.path.join(filepath_root, "isaac-sim.streaming.sh" if sys.platform != "win32" else "isaac-sim.streaming.bat")} --/isaac/startup/ros_bridge_extension=isaacsim.ros2.bridge'
+                if args.app_config:
+                    executable_command += " --enable omni.kit.livestream.webrtc"
+                else:
+                    executable_command = f'{os.path.join(filepath_root, "isaac-sim.streaming.sh" if sys.platform != "win32" else "isaac-sim.streaming.bat")} --/isaac/startup/ros_bridge_extension=isaacsim.ros2.bridge'
 
             if args.custom_args!= "":
                 executable_command += f" {args.custom_args}"
@@ -258,7 +275,7 @@ class IsaacSimLauncherNode(Node):
                 file_arg = os.path.join(script_dir, "open_isaacsim_stage.py") + f" --path {args.gui} {play_sim_on_start_arg}"
                 executable_command += f" --exec '{file_arg}'"
 
-            proc = subprocess.Popen(executable_command, shell=True, start_new_session=True)
+            proc = subprocess.Popen(executable_command, shell=True, start_new_session=True, cwd=launch_cwd)
             subprocesses.append(proc.pid)
 
 def main(args=None):
