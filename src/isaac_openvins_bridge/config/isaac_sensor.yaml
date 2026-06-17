@@ -1,0 +1,25 @@
+# Placeholder for a calibrated OpenVINS configuration.
+#
+# The bridge launch defaults to this path so the package has a stable config
+# location, but OpenVINS still needs your camera intrinsics, camera-to-IMU
+# transforms, noise values, and timing parameters before VIO can run reliably.
+# Replace this file with a real OpenVINS config, or pass:
+#
+#   ros2 launch isaac_openvins_bridge bridge.launch.py config_path:=/path/to/openvins.yaml
+
+isaac_topics:
+  imu: /sim/imu
+  left_image: /sim/left/image
+  right_image: /sim/right/image
+  left_camera_info: /sim/left/camera_info
+  right_camera_info: /sim/right/camera_info
+
+frames:
+  imu: sim_imu
+  left_camera: sim_camera_left
+  right_camera: sim_camera_right
+
+notes:
+  objective: Establish synchronized stereo image and IMU streams from Isaac Sim for OpenVINS.
+  imu_rate_hz_min: 100
+  image_rate_hz_expected: 20-30
